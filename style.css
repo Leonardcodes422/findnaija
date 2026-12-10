@@ -1,0 +1,1099 @@
+
+/* =========================
+   GENERAL PAGE STYLING
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADINGS AND TEXT
+========================= */
+
+h1 {
+    color: #0f172a;
+    font-size: 36px;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #0f172a;
+}
+
+p {
+    color: #475569;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+nav {
+    background-color: #0f172a;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #22c55e;
+}
+
+/* =========================
+   GENERAL LINKS
+========================= */
+
+a {
+    color: #15803d;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #166534;
+}
+
+/* =========================
+   HOMEPAGE HERO SECTION
+========================= */
+
+.hero {
+    background-color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 15px auto 25px;
+}
+
+.hero a {
+    display: inline-block;
+    background-color: #15803d;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.hero a:hover {
+    background-color: #166534;
+    color: white;
+}
+
+.hero input {
+    padding: 13px;
+    width: 100%;
+    max-width: 350px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.hero input:focus {
+    border-color: #15803d;
+}
+
+.hero button {
+    background-color: #15803d;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.hero button:hover {
+    background-color: #166534;
+}
+
+/* =========================
+   SEARCH RESULTS
+========================= */
+
+#search-results {
+    padding: 25px 20px;
+}
+
+#search-results > div {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 15px auto;
+    max-width: 750px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+#search-results h3 {
+    color: #0f172a;
+    margin-top: 0;
+}
+
+#search-results a {
+    display: inline-block;
+    margin-right: 12px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+#dashboard-content a {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+#logout-button {
+    display: block;
+    margin-top: 15px;
+}
+
+/* =========================
+   BUSINESS STATUS BADGES
+========================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status-approved {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 15px;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 7px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero input {
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .hero button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    #search-results {
+        padding: 15px;
+    }
+}
+
+/* BUSINESS REGISTRATION FORM */
+
+.register-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+.register-container h1 {
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.register-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#business-form label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+#business-form input,
+#business-form textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+#business-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#business-form input:focus,
+#business-form textarea:focus {
+    outline: none;
+    border-color: #15803d;
+}
+
+#business-form input[type="file"] {
+    background-color: #f8fafc;
+    cursor: pointer;
+}
+
+#business-form button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: #15803d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#business-form button:hover {
+    background-color: #166534;
+}
+
+@media (max-width: 600px) {
+    .register-container {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .register-container h1 {
+        font-size: 26px;
+    }
+}
+/* BUSINESS LISTING LOGOS */
+
+.business-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    padding: 5px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* BUSINESS OWNER DASHBOARD */
+
+.dashboard-page {
+    background-color: #f1f5f9;
+    min-height: 100vh;
+}
+
+.dashboard-nav {
+    background-color: #0f172a;
+    padding: 15px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dashboard-nav h2 {
+    color: white;
+    margin: 0;
+}
+
+.dashboard-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dashboard-nav-links a {
+    color: white;
+    font-weight: 600;
+}
+
+.dashboard-nav-links button {
+    background-color: #15803d;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dashboard-main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h1 {
+    text-align: left;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+    margin-top: 0;
+}
+
+.dashboard-welcome {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+#dashboard-content h2 {
+    color: #0f172a;
+}
+
+#my-business-listings > div {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 9px;
+}
+
+#my-business-listings h3 {
+    color: #0f172a;
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .dashboard-nav {
+        padding: 15px;
+    }
+
+    .dashboard-nav-links {
+        gap: 12px;
+    }
+
+    .dashboard-main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .dashboard-welcome {
+        padding: 20px;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 25px;
+    }
+}
+
+/* ADMIN DASHBOARD */
+
+.admin-page {
+    background-color: #f1f5f9;
+    min-height: 100vh;
+}
+
+.admin-nav {
+    background-color: #0f172a;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-nav h2 {
+    color: white;
+    margin: 0;
+}
+
+.admin-nav span {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.admin-main {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.admin-heading {
+    margin-bottom: 25px;
+}
+
+.admin-heading h1 {
+    text-align: left;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.admin-heading p {
+    margin-top: 0;
+}
+
+.admin-panel {
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+#admin-content h2 {
+    color: #0f172a;
+}
+
+#admin-login-form {
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+#admin-login-form input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#admin-login-form input:focus {
+    outline: none;
+    border-color: #15803d;
+}
+
+#admin-login-form button {
+    width: 100%;
+    padding: 13px;
+    background-color: #15803d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#admin-login-form button:hover {
+    background-color: #166534;
+}
+
+/* ADMIN BUSINESS MANAGEMENT */
+
+#admin-content > div {
+    margin-bottom: 20px;
+}
+
+#admin-content button {
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .admin-nav {
+        padding: 15px;
+    }
+
+    .admin-main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .admin-panel {
+        padding: 20px;
+    }
+
+    .admin-heading h1 {
+        font-size: 25px;
+    }
+}
+
+/* FINDNAIJA ACCOUNT PAGE */
+
+.account-page {
+    background-color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-nav {
+    background-color: #0f172a;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.account-nav h2 {
+    color: white;
+    margin: 0;
+}
+
+.account-nav a {
+    color: white;
+    font-weight: 600;
+}
+
+.account-main {
+    flex: 1;
+    padding: 45px 20px;
+}
+
+.account-hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.account-hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.account-hero p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.account-box {
+    background-color: white;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    text-align: center;
+}
+
+.account-box h2 {
+    color: #0f172a;
+    margin-top: 0;
+}
+
+.account-box > p {
+    margin-bottom: 25px;
+}
+
+#account-type {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+#account-type button {
+    flex: 1;
+    min-height: 110px;
+    padding: 18px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#account-type button:hover {
+    border-color: #15803d;
+    background-color: #f0fdf4;
+}
+
+#account-type button span {
+    display: block;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+#account-type button small {
+    color: #64748b;
+    font-size: 13px;
+}
+
+#account-form-container {
+    text-align: left;
+}
+
+#account-form-container input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#account-form-container input:focus {
+    outline: none;
+    border-color: #15803d;
+}
+
+#account-form-container button {
+    background-color: #15803d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#account-form-container button:hover {
+    background-color: #166534;
+}
+
+.account-footer {
+    text-align: center;
+    padding: 15px;
+}
+
+.account-footer p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .account-nav {
+        padding: 15px;
+    }
+
+    .account-main {
+        padding: 30px 12px;
+    }
+
+    .account-hero h1 {
+        font-size: 29px;
+    }
+
+    .account-box {
+        padding: 22px;
+    }
+
+    #account-type {
+        flex-direction: column;
+    }
+}
+
+/* FINDNAIJA HOMEPAGE */
+
+.homepage {
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.home-nav {
+    background-color: #0f172a;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-nav h2 {
+    color: white;
+    margin: 0;
+    font-size: 26px;
+}
+
+.home-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.home-nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.home-nav-links a:hover {
+    color: #4ade80;
+}
+
+.home-nav-links .nav-account-link {
+    background-color: #15803d;
+    padding: 10px 18px;
+    border-radius: 7px;
+}
+
+.home-nav-links .nav-account-link:hover {
+    background-color: #166534;
+    color: white;
+}
+
+.homepage .hero {
+    min-height: 520px;
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #164e63);
+    color: white;
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 850px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #86efac;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.homepage .hero h1 {
+    color: white;
+    font-size: 45px;
+    line-height: 1.2;
+    max-width: 750px;
+    margin: 0 auto 20px;
+}
+
+.homepage .hero p {
+    color: #e2e8f0;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+#search-form {
+    display: flex;
+    gap: 10px;
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+#search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+#search-form button {
+    background-color: #15803d;
+    color: white;
+    border: none;
+    padding: 0 28px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#search-form button:hover {
+    background-color: #166534;
+}
+
+#search-results {
+    max-width: 850px;
+    margin: 30px auto 0;
+    color: white;
+    text-align: left;
+}
+
+#search-results > div {
+    background-color: white;
+    color: #1e293b;
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#search-results > div p {
+    color: #475569;
+}
+
+.home-footer {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.home-footer h2 {
+    color: white;
+}
+
+.home-footer p,
+.home-footer small {
+    color: #cbd5e1;
+}
+
+@media (max-width: 650px) {
+
+    .home-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-nav-links {
+        gap: 15px;
+    }
+
+    .homepage .hero {
+        padding: 60px 15px;
+    }
+
+    .homepage .hero h1 {
+        font-size: 32px;
+    }
+
+    #search-form {
+        flex-direction: column;
+    }
+
+    #search-form button {
+        padding: 14px;
+    }
+
+}
+
+/* POPULAR CATEGORIES */
+
+.popular-categories {
+    padding: 65px 5%;
+    text-align: center;
+    background-color: #f8fafc;
+}
+
+.popular-categories h2 {
+    color: #0f172a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.popular-categories > p {
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+.category-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category-grid button {
+    min-height: 100px;
+    padding: 20px;
+    background-color: white;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.category-grid button:hover {
+    border-color: #15803d;
+    background-color: #f0fdf4;
+    color: #15803d;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 800px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FEATURED BUSINESSES */
+
+.featured-businesses {
+    padding: 65px 5%;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.featured-businesses h2 {
+    color: #0f172a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.featured-businesses > p {
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+#featured-businesses-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    text-align: left;
+}
+
+.featured-business-card {
+    position: relative;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.featured-business-card h3 {
+    color: #0f172a;
+    margin: 12px 0 5px;
+}
+
+.featured-business-card p {
+    color: #64748b;
+}
+
+.featured-badge {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 800px) {
+    #featured-businesses-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    #featured-businesses-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* OWNER BUSINESS CARDS */
+
+.owner-business-card {
+    background-color: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.owner-business-card h3 {
+    color: #0f172a;
+    margin-top: 0;
+}
+
+.owner-business-card button {
+    background-color: #15803d;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.owner-business-card button:hover {
+    background-color: #166534;
+}
+

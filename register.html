@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Your Business | FindNaija</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>Register Your Business</h1>
+        <p class="register-intro">
+            List your business on FindNaija and reach more customers.
+        </p>
+
+        <form id="business-form">
+
+            <label for="business-name">Business Name</label>
+            <input
+                type="text"
+                id="business-name"
+                name="business_name"
+                placeholder="Enter your business name"
+                required
+            >
+
+            <label for="business-category">Business Category</label>
+            <input
+                type="text"
+                id="business-category"
+                name="category"
+                placeholder="e.g. Restaurant, Mechanics, Laundry"
+                required
+            >
+
+            <label for="business-description">Business Description</label>
+            <textarea
+                id="business-description"
+                name="description"
+                placeholder="Describe your business and services"
+                required
+            ></textarea>
+
+            <label for="business-phone">Phone Number</label>
+            <input
+                type="tel"
+                id="business-phone"
+                name="phone"
+                placeholder="e.g. 08012345678"
+                required
+            >
+
+            <label for="business-whatsapp">WhatsApp Number</label>
+            <input
+                type="tel"
+                id="business-whatsapp"
+                name="whatsapp"
+                placeholder="Enter your WhatsApp number"
+            >
+
+            <label for="business-address">Business Address</label>
+            <input
+                type="text"
+                id="business-address"
+                name="address"
+                placeholder="Enter your business address"
+                required
+            >
+
+            <label for="business-city">City</label>
+            <input
+                type="text"
+                id="business-city"
+                name="city"
+                placeholder="e.g. Makurdi"
+                required
+            >
+
+            <label for="business-state">State</label>
+            <input
+                type="text"
+                id="business-state"
+                name="state"
+                placeholder="e.g. Benue"
+                required
+            >
+
+            <label for="business-logo">Business Logo (Optional)</label>
+            <input
+                type="file"
+                id="business-logo"
+                name="business_logo"
+                accept="image/*"
+            >
+
+            <button type="submit">Submit Business</button>
+
+        </form>
+
+        <div id="form-message"></div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="register.js" defer></script>
+
+</body>
+</html>

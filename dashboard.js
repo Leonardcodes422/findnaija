@@ -1,0 +1,137 @@
+console.log("DASHBOARD JS IS RUNNING");
+
+const SUPABASE_URL = "https://xoupdnsjnvkwplfhkeuc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FqtKFqxLgzFJR54qQgwlPA_Qyz4mqVp";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("Dashboard connected to Supabase!");
+async function loadDashboard() {
+
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.href = "account.html";
+        return;
+    }
+
+    const user = data.user;
+
+    console.log("Logged-in user:", user);
+    console.log("Account type:", user.user_metadata.account_type);
+    const dashboardContent = document.getElementById("dashboard-content");
+
+if (user.user_metadata.account_type === "customer") {
+
+    dashboardContent.innerHTML = `
+        <h2>Welcome, ${user.user_metadata.full_name}!</h2>
+        <p>You are logged in as a Customer.</p>
+        
+    `;
+
+} else if (user.user_metadata.account_type === "business_owner") {
+
+    dashboardContent.innerHTML = `
+        <h2>Welcome, ${user.user_metadata.full_name}!</h2>
+        <p>You are logged in as a Business Owner.</p>
+
+        <a href="register.html">Register Your Business</a>
+
+        <h2>My Business Listings</h2>
+        <div id="my-business-listings">
+            <p>Loading your businesses...</p>
+        </div>
+    `;
+
+    await loadMyBusinesses(user.id);
+    
+
+} else {
+
+    dashboardContent.textContent = "Account type not recognised.";
+
+}
+
+
+}
+async function loadMyBusinesses(userId) {
+
+    const { data, error } = await supabaseClient
+        .from("businesses")
+        .select("*")
+        .eq("owner_id", userId);
+
+    if (error) {
+        console.log(error);
+        document.getElementById("my-business-listings").innerHTML =
+            "<p>Could not load your businesses.</p>";
+        return;
+    }
+
+    const container = document.getElementById("my-business-listings");
+
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+        container.innerHTML = "<p>You have not registered any businesses yet.</p>";
+        return;
+    }
+
+    
+data.forEach(function(business) {
+
+    container.innerHTML += `
+        <div class="owner-business-card">
+
+            <h3>${business.business_name}</h3>
+
+            <p>Category: ${business.category}</p>
+
+            <p>Description: ${business.description}</p>
+
+            <p>Status:
+                <span class="status-badge status-${business.status}">
+                    ${
+                        business.status === "approved"
+                            ? "Approved"
+                            : business.status === "rejected"
+                            ? "Rejected"
+                            : "Pending Review"
+                    }
+                </span>
+            </p>
+
+            ${
+                business.is_premium
+                    ? `<span class="featured-badge">Premium Business</span>`
+                    : business.status === "approved"
+                    ? `<button type="button" onclick="startPremiumUpgrade('${business.id}')">
+                        Upgrade to Premium
+                       </button>`
+                    : `<p>Premium upgrade available after approval.</p>`
+            }
+
+        </div>
+    `;
+
+});
+
+}      
+
+    
+loadDashboard();
+document.getElementById("logout-button").addEventListener("click", async function() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    window.location.href = "account.html";
+
+});

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindNaija | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <nav class="admin-nav">
+        <h2>FindNaija</h2>
+        <span>Administration Panel</span>
+    </nav>
+
+    <main class="admin-main">
+
+        <section class="admin-heading">
+            <h1>Admin Dashboard</h1>
+            <p>Manage business listings, approvals and platform activities.</p>
+        </section>
+
+        <div id="password-reset-message"></div>
+
+        <section class="admin-panel">
+            <div id="admin-content">
+
+                <h2>Admin Login</h2>
+
+                <form id="admin-login-form">
+                    <input
+                        type="email"
+                        id="admin-email"
+                        placeholder="Admin Email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="admin-password"
+                        placeholder="Admin Password"
+                        required
+                    >
+
+                    <button type="submit">Log In</button>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js" defer></script>
+
+</body>
+</html>

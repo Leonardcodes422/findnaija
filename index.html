@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FindNaija | Discover Businesses in Nigeria</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body class="homepage">
+
+    <nav class="home-nav">
+
+        <h2>FindNaija</h2>
+
+        <div class="home-nav-links">
+            <a href="index.html">Home</a>
+            <a href="#search-form">Explore Businesses</a>
+            <a href="account.html">Add Your Business</a>
+            <a href="#home-footer">Contact</a>
+            <a href="account.html" class="nav-account-link">My Account</a>
+        </div>
+
+    </nav>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">DISCOVER. CONNECT. GROW.</span>
+
+                <h1>Find the Businesses and Services You Need</h1>
+
+                <p>
+                    Discover businesses, connect with service providers
+                    and find trusted services around you.
+                </p>
+
+                <form id="search-form">
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Search businesses, services or locations..."
+                    >
+
+                    <button type="submit">Search</button>
+
+                </form>
+
+                <div id="search-results">
+                    <p>Search results will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+<section class="featured-businesses">
+
+    <h2>Featured Businesses</h2>
+
+    <p>Discover businesses gaining extra visibility on FindNaija.</p>
+
+    <div id="featured-businesses-container">
+        <p>Loading featured businesses...</p>
+    </div>
+
+</section>
+
+        <section class="popular-categories">
+
+            <h2>Explore Popular Categories</h2>
+
+            <p>Find the services and businesses you're looking for.</p>
+
+            <div class="category-grid">
+
+                <button type="button" onclick="searchBusinesses('phone vendor')">
+                    Phone Vendors
+                </button>
+
+                <button type="button" onclick="searchBusinesses('restaurant')">
+                    Restaurants
+                </button>
+
+                <button type="button" onclick="searchBusinesses('fashion boutique')">
+                    Fashion Boutiques
+                </button>
+
+                <button type="button" onclick="searchBusinesses('hotel')">
+                    Hotels
+                </button>
+
+                <button type="button" onclick="searchBusinesses('building materials')">
+                    Building Materials
+                </button>
+
+                <button type="button" onclick="searchBusinesses('furniture materials')">
+                    Furniture Materials
+                </button>
+
+                <button type="button" onclick="searchBusinesses('real estate')">
+                    Real Estate
+                </button>
+
+                <button type="button" onclick="searchBusinesses('automobile spare parts')">
+                    Automobile Spare Parts
+                </button>
+
+            </div>
+
+        </section>
+
+    
+
+    </main>
+
+    <footer id="home-footer" class="home-footer">
+
+        <h2>FindNaija</h2>
+
+        <p>Discover. Connect. Grow.</p>
+
+        <p>Find businesses and services with ease.</p>
+
+        <small>&copy; 2026 FindNaija. All rights reserved.</small>
+
+    </footer>
+
+</body>
+</html>
