@@ -7,11 +7,21 @@
     <title>FindNaija | Premium Payment</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="payment-page">
 
     <main class="payment-status">
-        <h1>Verifying Your Payment</h1>
-        <p id="payment-message">Please wait while we confirm your payment...</p>
+        <div class="payment-icon" id="payment-icon">
+            <div class="payment-spinner"></div>
+        </div>
+
+        <p class="payment-label">FINDNAIJA PREMIUM</p>
+
+        <h1 id="payment-heading">Verifying Your Payment</h1>
+
+        <p id="payment-message">
+            Please wait while we securely confirm your payment.
+        </p>
+
         <a href="account.html" id="account-link" hidden>
             Return to Your Account
         </a>
@@ -21,13 +31,22 @@
         async function verifyPayment() {
             const message = document.getElementById("payment-message");
             const accountLink = document.getElementById("account-link");
+            const heading = document.getElementById("payment-heading");
+            const icon = document.getElementById("payment-icon");
 
             const reference = new URLSearchParams(
                 window.location.search
             ).get("reference");
 
+            function showFailure(text) {
+                heading.textContent = "Payment Not Confirmed";
+                message.textContent = text;
+                icon.className = "payment-icon payment-failed";
+                icon.textContent = "!";
+            }
+
             if (!reference) {
-                message.textContent = "No payment reference was found.";
+                showFailure("No payment reference was found.");
                 return;
             }
 
@@ -46,19 +65,27 @@
                 const result = await response.json();
 
                 if (!response.ok || !result.success) {
-    message.textContent = result.error || "Verification failed.";
-    return;
-}
+                    showFailure(
+                        "We couldn't confirm your payment. Please contact support before trying to pay again."
+                    );
+                    console.error("Payment verification failed:", result.error);
+                    return;
+                }
 
+                heading.textContent = "Payment Successful!";
                 message.textContent =
-                    "Payment successful! Your Premium subscription is now active.";
+                    "Your FindNaija Premium subscription is now active. Enjoy your Premium benefits!";
+                icon.className = "payment-icon payment-success";
+                icon.textContent = "✓";
 
                 accountLink.hidden = false;
 
             } catch (error) {
                 console.error(error);
-                message.textContent =
-                    "We couldn't confirm your payment. Please contact support before trying to pay again.";
+
+                showFailure(
+                    "We couldn't confirm your payment. Please contact support before trying to pay again."
+                );
             }
         }
 

@@ -777,10 +777,19 @@ async function loadFeaturedBusinesses() {
         const description = document.createElement("p");
         description.textContent = business.description || "";
 
-        const badge = document.createElement("span");
-        badge.className = "featured-badge";
-        badge.textContent = "Featured";
+        const isPaidPremium =
+    business.premium_expires_at &&
+    new Date(business.premium_expires_at) > new Date();
 
+const badge = document.createElement("span");
+
+badge.className = isPaidPremium
+    ? "premium-badge"
+    : "featured-badge";
+
+badge.textContent = isPaidPremium
+    ? "⭐ PREMIUM"
+    : "FEATURED";
         card.appendChild(badge);
         card.appendChild(name);
         card.appendChild(category);
