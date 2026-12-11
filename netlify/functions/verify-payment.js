@@ -61,10 +61,9 @@ export default async (request) => {
         }
 
         const supabaseHeaders = {
-            apikey: SUPABASE_SECRET_KEY,
-            Authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
-            "Content-Type": "application/json"
-        };
+    apikey: SUPABASE_SECRET_KEY,
+    "Content-Type": "application/json"
+};
 
         // 3. Confirm business ownership and get its current expiry
         const businessResponse = await fetch(
