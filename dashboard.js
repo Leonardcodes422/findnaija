@@ -25,7 +25,9 @@ async function loadDashboard() {
     const dashboardContent = document.getElementById("dashboard-content");
 
 if (user.user_metadata.account_type === "customer") {
-
+document.getElementById("dashboard-title").textContent = "Customer Dashboard";
+document.getElementById("dashboard-description").textContent = "Discover businesses and connect with service providers.";
+document.getElementById("register-business-link").style.display = "none";
     dashboardContent.innerHTML = `
         <h2>Welcome, ${user.user_metadata.full_name}!</h2>
         <p>You are logged in as a Customer.</p>
@@ -33,7 +35,9 @@ if (user.user_metadata.account_type === "customer") {
     `;
 
 } else if (user.user_metadata.account_type === "business_owner") {
-
+document.getElementById("dashboard-title").textContent = "Business Owner Dashboard";
+document.getElementById("dashboard-description").textContent = "Manage your business listings and monitor their approval status.";
+document.getElementById("register-business-link").style.display = "inline";
     dashboardContent.innerHTML = `
         <h2>Welcome, ${user.user_metadata.full_name}!</h2>
         <p>You are logged in as a Business Owner.</p>

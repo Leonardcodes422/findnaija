@@ -37,8 +37,27 @@ function showWelcome() {
 
 showWelcome();
 
-function checkPropertySearch(searchTerm) {
 
+function checkPropertySearch(searchTerm) {
+    searchTerm = searchTerm.toLowerCase().trim();
+
+    // Perfume & Fragrance
+    if (
+        searchTerm.includes("perfume") ||
+        searchTerm.includes("fragrance")
+    ) {
+        return "Perfume & Fragrance";
+    }
+
+    // Gym & Fitness
+    if (
+        searchTerm.includes("gym") ||
+        searchTerm.includes("fitness")
+    ) {
+        return "Gym & Fitness";
+    }
+
+    // Laundry
     if (
         searchTerm.includes("laundry") ||
         searchTerm.includes("laundary") ||
@@ -47,13 +66,15 @@ function checkPropertySearch(searchTerm) {
         return "Laundry";
     }
 
+    // Restaurants
     if (
         searchTerm.includes("restaurant") ||
         searchTerm.includes("food")
     ) {
-        return "Restaurant";
+        return "Restaurants";
     }
 
+    // Mechanics
     if (
         searchTerm.includes("mechanic") ||
         searchTerm.includes("car repair")
@@ -61,12 +82,14 @@ function checkPropertySearch(searchTerm) {
         return "Mechanics";
     }
 
+    // Furniture
     if (searchTerm.includes("furniture shop")) {
         return "Furniture";
     }
+
     // Aluminium & Glass Work
     if (
-        searchTerm.includes("aluminium")||
+        searchTerm.includes("aluminium") ||
         searchTerm.includes("aluminim") ||
         searchTerm.includes("glass window") ||
         searchTerm.includes("glass door") ||
@@ -75,6 +98,7 @@ function checkPropertySearch(searchTerm) {
     ) {
         return "Aluminium & Glass Work";
     }
+
     // Plumbing Services
     if (
         searchTerm.includes("plumber") ||
@@ -82,6 +106,7 @@ function checkPropertySearch(searchTerm) {
     ) {
         return "Plumbing Services";
     }
+
     // Electrical Services
     if (
         searchTerm.includes("electrical services") ||
@@ -89,96 +114,108 @@ function checkPropertySearch(searchTerm) {
     ) {
         return "Electrical Services";
     }
-    // Painting Services 
+
+    // Painting Services
     if (
         searchTerm.includes("painter") ||
         searchTerm.includes("painting")
     ) {
         return "Painting Services";
-    } 
+    }
+
     // Phone Vendors
-if (
-    searchTerm.includes("phone vendor") ||
-    searchTerm.includes("phone shop") ||
-    searchTerm.includes("phone seller")
-) {
-    return "phone vendor";
-}
-    // Phone Repairs services
     if (
-        searchTerm.includes('phone repair') ||
+        searchTerm.includes("phone vendor") ||
+        searchTerm.includes("phone shop") ||
+        searchTerm.includes("phone seller")
+    ) {
+        return "Phone Vendors";
+    }
+
+    // Phone Repair Services
+    if (
+        searchTerm.includes("phone repair") ||
         searchTerm.includes("mobile phone repair") ||
         searchTerm.includes("phone fixing")
     ) {
         return "Phone Repair Services";
-    } 
+    }
+
     // Furniture Materials & Supplies
-if (
-    searchTerm.includes("furniture materials") ||
-    searchTerm.includes("foam materials") ||
-    searchTerm.includes("furniture accessories")
-) {
-    return "Furniture Materials & Supplies";
-} // Building Materials & Supplies
-if (
-    searchTerm.includes("building materials") ||
-    searchTerm.includes("cement") ||
-    searchTerm.includes("building blocks") ||
-    searchTerm.includes("iron rods") ||
-    searchTerm.includes("roofing sheets") ||
-    searchTerm.includes("nails") ||
-    searchTerm.includes("sharp sand") ||
-    searchTerm.includes("granite")
-) {
-    return "Building Materials & Supplies";
-}
-// Electical Materials & Supplies
-if (
-    searchTerm.includes("electrical materials") ||
-    searchTerm.includes("electrical wires") ||
-    searchTerm.includes("electric cables") ||
-    searchTerm.includes("light switches") ||
-    searchTerm.includes("electircal sockets") ||
-    searchTerm.includes("circuit breakers") ||
-    searchTerm.includes("electrical supplies")
-) {
-    return "Electrical Materials & Supplies";
-}
-// Plumbing Materials Supplies
-if (
-    searchTerm.includes("plumbing materials") ||
-    searchTerm.includes("water pipes") ||
-    searchTerm.includes("pvc pipes") ||
-    searchTerm.includes("plumbing fittings") ||
-    searchTerm.includes("water tapes") ||
-    searchTerm.includes("bathroom fittings") ||
-    searchTerm.includes("water tanks") ||
-    searchTerm.includes("plumbing supplies")
-) {
-    return "Plumbing Materials Supplies";
-} 
-// Automobile Spare Parts & Accessories
-if (
-    searchTerm.includes("car spare parts") ||
-    searchTerm.includes("engine parts") ||
-    searchTerm.includes("break pads") ||
-    searchTerm.includes("car batteries") ||
-    searchTerm.includes("car tyres") ||
-    searchTerm.includes("car accessories")
-) {
-    return "Automobile Spare Parts & Accessories";
-} 
-// Wrists watches & Jewellery Stores
-if (
-    searchTerm.includes("wristwatch") ||
-    searchTerm.includes("watches") ||
-    searchTerm.includes("jewellery") ||
-    searchTerm.includes("jewelry") ||
-    searchTerm.includes("necklace") ||
-    searchTerm.includes("bracelet")
-) {
-    return "Writs watches & Jewellery Stores"
-}
+    if (
+        searchTerm.includes("furniture materials") ||
+        searchTerm.includes("foam materials") ||
+        searchTerm.includes("furniture accessories")
+    ) {
+        return "Furniture Materials & Supplies";
+    }
+
+    // Building Materials & Supplies
+    if (
+        searchTerm.includes("building materials") ||
+        searchTerm.includes("cement") ||
+        searchTerm.includes("building blocks") ||
+        searchTerm.includes("iron rods") ||
+        searchTerm.includes("roofing sheets") ||
+        searchTerm.includes("nails") ||
+        searchTerm.includes("sharp sand") ||
+        searchTerm.includes("granite")
+    ) {
+        return "Building Materials & Supplies";
+    }
+
+    // Electrical Materials & Supplies
+    if (
+        searchTerm.includes("electrical materials") ||
+        searchTerm.includes("electrical wires") ||
+        searchTerm.includes("electric cables") ||
+        searchTerm.includes("light switches") ||
+        searchTerm.includes("electircal sockets") ||
+        searchTerm.includes("circuit breakers") ||
+        searchTerm.includes("electrical supplies")
+    ) {
+        return "Electrical Materials & Supplies";
+    }
+
+    // Plumbing Materials Supplies
+    if (
+        searchTerm.includes("plumbing materials") ||
+        searchTerm.includes("water pipes") ||
+        searchTerm.includes("pvc pipes") ||
+        searchTerm.includes("plumbing fittings") ||
+        searchTerm.includes("water tapes") ||
+        searchTerm.includes("bathroom fittings") ||
+        searchTerm.includes("water tanks") ||
+        searchTerm.includes("plumbing supplies")
+    ) {
+        return "Plumbing Materials Supplies";
+    }
+
+    // Automobile Spare Parts & Accessories
+    if (
+        searchTerm.includes("car spare parts") ||
+        searchTerm.includes("engine parts") ||
+        searchTerm.includes("break pads") ||
+        searchTerm.includes("brake pads") ||
+        searchTerm.includes("car batteries") ||
+        searchTerm.includes("car tyres") ||
+        searchTerm.includes("car accessories")
+    ) {
+        return "Automobile Spare Parts & Accessories";
+    }
+
+    // Wristwatches & Jewellery Stores
+    if (
+        searchTerm.includes("wristwatch") ||
+        searchTerm.includes("watches") ||
+        searchTerm.includes("jewellery") ||
+        searchTerm.includes("jewelry") ||
+        searchTerm.includes("necklace") ||
+        searchTerm.includes("bracelet")
+    ) {
+        return "Wristwatches & Jewellery Stores";
+    }
+
     // Bakeries
     if (
         searchTerm.includes("cake baker") ||
@@ -187,142 +224,157 @@ if (
     ) {
         return "Bakeries";
     }
-    // Web Development and Design Services
-if (
-    searchTerm.includes("web developer") ||
-    searchTerm.includes("website developer") ||
-    searchTerm.includes("web designer") ||
-    searchTerm.includes("website designer") ||
-    searchTerm.includes("web design") ||
-    searchTerm.includes("website design")
-) {
-    return "Web Development & Design Services";
-}
-// Photography Services
-if (
-    searchTerm.includes("photography") ||
-    searchTerm.includes("photographer") ||
-    searchTerm.includes("photo studio")
-) {
-    return "Photography Services";
-}
-// Barbershops
-if (
-    searchTerm.includes("barber")
-) {
-return "Barbershops";
-}
-// Nail Technicians
-if (
-    searchTerm.includes("nail tech") ||
-    searchTerm.includes("nail technician") ||
-    searchTerm.includes("nail artist")
-) {
-    return "Nail Teachnicians";
-}
-// Make-up Artists
-if (
-    searchTerm.includes("makeup artist") ||
-    searchTerm.includes("make-up artist")
-) {
-    return "Make-up Artists";
-}
-// Fashion Boutiques
-if (
-    searchTerm.includes("fashion boutiques") ||
-    searchTerm.includes("clothing shop") ||
-    searchTerm.includes("fashion store") ||
-    searchTerm.includes("clothing boutique") ||
-    searchTerm.includes("clothes store")
-) {
-    return "Fashion  Boutiques";
-} 
-// Suoermarkets
-if (
-    searchTerm.includes("supermarkets") ||
-    searchTerm.includes("provision store")
-) {
-    return "Supermarket";
-}
-// Hospitals & Clinics
-if (
-    searchTerm.includes("hospital") ||
-    searchTerm.includes("clinic") ||
-    searchTerm.includes("medical center")
-) {
-    return "Hospitals & Clinics";
-}
-// Livestock Feeds
 
-if (
-    searchTerm.includes("livestock feed") ||
-    searchTerm.includes("poultry feed") ||
-    searchTerm.includes("animal feed")
-) {
-    return "Livestock Feeds";
-}
-// Veterinary & Animal Medication
-if (
-    searchTerm.includes("veterinary medicine") ||
-    searchTerm.includes("veterinary drugs") ||
-    searchTerm.includes("animal medication") ||
-    searchTerm.includes("livestock drugs")  
-) {
-    return "Veterinary & Animal Medication";
-}
-// Agricultural Equipment & Machinery
-if (
-    searchTerm.includes("tractor") ||
-    searchTerm.includes("farm equipment") ||
-    searchTerm.includes("farm tools")
-) {
-    return "Agricultural Equipment & Machinery"
-}
-// Seeds & Fertilizers
-if (
-    searchTerm.includes("seed") ||
-    searchTerm.includes("fertilizer") ||
-    searchTerm.includes("farm chemicals")
-) {
-    return "Seeds & Fertilizers";
-}
-// Farm Produce & Agro Dealers
-if (
-    searchTerm.includes("farm produce") ||
-    searchTerm.includes("agricultural produce") ||
-    searchTerm.includes("grain dealer") ||
-    searchTerm.includes("grain shop")
-) {
-    return "Farm Produce & Agro Dealers";
-}
-// Bus Transport Companies
-if (
-    searchTerm.includes("bus transport") ||
-    searchTerm.includes("bus booking") ||
-    searchTerm.includes("bus company") ||
-    searchTerm.includes("transport services") ||
-    searchTerm.includes("road transport")
-) {
-    return "Bus Transport Companies";
-}
-// Logistics & Delivery Services
-if (
-    searchTerm.includes("logistics company") ||
-    searchTerm.includes("delivery services") ||
-    searchTerm.includes("dispatch rider")
-) {
-    return "Logistics & Delivery Services";
-}
-// Moving and Relocation Services
-if (
-    searchTerm.includes("moving services") ||
-    searchTerm.includes("house relocation") ||
-    searchTerm.includes("packing and moving") ||
-    searchTerm.includes("furniture moving") ||
-    searchTerm.includes("home moving")
-) {
-    return "Moving & Relocation Services";
-}
+    // Web Development & Design Services
+    if (
+        searchTerm.includes("web developer") ||
+        searchTerm.includes("website developer") ||
+        searchTerm.includes("web designer") ||
+        searchTerm.includes("website designer") ||
+        searchTerm.includes("web design") ||
+        searchTerm.includes("website design")
+    ) {
+        return "Web Development & Design Services";
+    }
+
+    // Photography Services
+    if (
+        searchTerm.includes("photography") ||
+        searchTerm.includes("photographer") ||
+        searchTerm.includes("photo studio")
+    ) {
+        return "Photography Services";
+    }
+
+    // Barbershops
+    if (searchTerm.includes("barber")) {
+        return "Barbershops";
+    }
+
+    // Nail Technicians
+    if (
+        searchTerm.includes("nail tech") ||
+        searchTerm.includes("nail technician") ||
+        searchTerm.includes("nail artist")
+    ) {
+        return "Nail Technicians";
+    }
+
+    // Make-up Artists
+    if (
+        searchTerm.includes("makeup artist") ||
+        searchTerm.includes("make-up artist")
+    ) {
+        return "Make-up Artists";
+    }
+
+    // Fashion Boutiques
+    if (
+        searchTerm.includes("fashion boutiques") ||
+        searchTerm.includes("clothing shop") ||
+        searchTerm.includes("fashion store") ||
+        searchTerm.includes("clothing boutique") ||
+        searchTerm.includes("clothes store")
+    ) {
+        return "Fashion Boutiques";
+    }
+
+    // Supermarkets
+    if (
+        searchTerm.includes("supermarkets") ||
+        searchTerm.includes("supermarket") ||
+        searchTerm.includes("provision store")
+    ) {
+        return "Supermarkets";
+    }
+
+    // Hospitals & Clinics
+    if (
+        searchTerm.includes("hospital") ||
+        searchTerm.includes("clinic") ||
+        searchTerm.includes("medical center")
+    ) {
+        return "Hospitals & Clinics";
+    }
+
+    // Livestock Feeds
+    if (
+        searchTerm.includes("livestock feed") ||
+        searchTerm.includes("poultry feed") ||
+        searchTerm.includes("animal feed")
+    ) {
+        return "Livestock Feeds";
+    }
+
+    // Veterinary & Animal Medication
+    if (
+        searchTerm.includes("veterinary medicine") ||
+        searchTerm.includes("veterinary drugs") ||
+        searchTerm.includes("animal medication") ||
+        searchTerm.includes("livestock drugs")
+    ) {
+        return "Veterinary & Animal Medication";
+    }
+
+    // Agricultural Equipment & Machinery
+    if (
+        searchTerm.includes("tractor") ||
+        searchTerm.includes("farm equipment") ||
+        searchTerm.includes("farm tools")
+    ) {
+        return "Agricultural Equipment & Machinery";
+    }
+
+    // Seeds & Fertilizers
+    if (
+        searchTerm.includes("seed") ||
+        searchTerm.includes("fertilizer") ||
+        searchTerm.includes("farm chemicals")
+    ) {
+        return "Seeds & Fertilizers";
+    }
+
+    // Farm Produce & Agro Dealers
+    if (
+        searchTerm.includes("farm produce") ||
+        searchTerm.includes("agricultural produce") ||
+        searchTerm.includes("grain dealer") ||
+        searchTerm.includes("grain shop")
+    ) {
+        return "Farm Produce & Agro Dealers";
+    }
+
+    // Bus Transport Companies
+    if (
+        searchTerm.includes("bus transport") ||
+        searchTerm.includes("bus booking") ||
+        searchTerm.includes("bus company") ||
+        searchTerm.includes("transport services") ||
+        searchTerm.includes("road transport")
+    ) {
+        return "Bus Transport Companies";
+    }
+
+    // Logistics & Delivery Services
+    if (
+        searchTerm.includes("logistics company") ||
+        searchTerm.includes("delivery services") ||
+        searchTerm.includes("dispatch rider")
+    ) {
+        return "Logistics & Delivery Services";
+    }
+
+    // Moving & Relocation Services
+    if (
+        searchTerm.includes("moving services") ||
+        searchTerm.includes("house relocation") ||
+        searchTerm.includes("packing and moving") ||
+        searchTerm.includes("furniture moving") ||
+        searchTerm.includes("home moving")
+    ) {
+        return "Moving & Relocation Services";
+    }
+
     // Cleaning Services
     if (
         searchTerm.includes("cleaner") ||
@@ -330,66 +382,76 @@ if (
     ) {
         return "Cleaning Services";
     }
-    // Tilling Services
+
+    // Tiling Services
     if (
         searchTerm.includes("tilling") ||
+        searchTerm.includes("tiling") ||
         searchTerm.includes("tiler") ||
         searchTerm.includes("tile installation")
     ) {
-        return "Tiilling Services";
+        return "Tiling Services";
     }
+
     // Beauty Salons
     if (
         searchTerm.includes("beauty salons") ||
+        searchTerm.includes("beauty salon") ||
         searchTerm.includes("hair salon") ||
         searchTerm.includes("hair braiding") ||
-        searchTerm.includes("hair styling")   
+        searchTerm.includes("hair styling")
     ) {
-        return "Beauty salons";
+        return "Beauty Salons";
     }
+
     // Spa & Wellness Centers
-if (
-    searchTerm.includes("spa") ||
-    searchTerm.includes("massage services") ||
-    searchTerm.includes("wellness center") ||
-    searchTerm.includes("body treatment")
-) {
-   return "Spa & Wellnes Centers";
-} 
-// Solar Installation Services
-if (
-    searchTerm.includes("solar installation") ||
-    searchTerm.includes("solar installer") ||
-    searchTerm.includes("solar system") ||
-    searchTerm.includes("solar energy")
-) {
-    return "Solar Installation & Services";
-}
-// Satellite & DSTV Installation Services
-if (
-    searchTerm.includes("satellite installation") ||
-    searchTerm.includes("satellite dish") ||
-    searchTerm.includes("dstv installation") ||
-    searchTerm.includes("dstv installer")
-) {
-    return "Satellite & DSTV Installation";
-} 
-// CCTV & Security Systems Installation
-if (
-    searchTerm.includes("cctv installation") ||
-    searchTerm.includes("security camera installation") ||
-    searchTerm.includes("cctv installer") ||
-    searchTerm.includes("electric fence installation")
-) {
-    return "CCTV & System Installation";
-}
-    // Tailoring services
+    if (
+        searchTerm.includes("spa") ||
+        searchTerm.includes("massage services") ||
+        searchTerm.includes("wellness center") ||
+        searchTerm.includes("body treatment")
+    ) {
+        return "Spa & Wellness Centers";
+    }
+
+    // Solar Installation & Services
+    if (
+        searchTerm.includes("solar installation") ||
+        searchTerm.includes("solar installer") ||
+        searchTerm.includes("solar system") ||
+        searchTerm.includes("solar energy")
+    ) {
+        return "Solar Installation & Services";
+    }
+
+    // Satellite & DSTV Installation
+    if (
+        searchTerm.includes("satellite installation") ||
+        searchTerm.includes("satellite dish") ||
+        searchTerm.includes("dstv installation") ||
+        searchTerm.includes("dstv installer")
+    ) {
+        return "Satellite & DSTV Installation";
+    }
+
+    // CCTV & Security Systems Installation
+    if (
+        searchTerm.includes("cctv installation") ||
+        searchTerm.includes("security camera installation") ||
+        searchTerm.includes("cctv installer") ||
+        searchTerm.includes("electric fence installation")
+    ) {
+        return "CCTV & Security Systems Installation";
+    }
+
+    // Tailoring Services
     if (
         searchTerm.includes("tailor") ||
         searchTerm.includes("tailoring")
     ) {
         return "Tailoring Services";
     }
+
     // Hotels
     if (
         searchTerm.includes("hotel") ||
@@ -398,18 +460,22 @@ if (
         return "Hotels";
     }
 
+    // Housing Agent
     if (searchTerm.includes("housing")) {
         return "Housing Agent";
     }
 
+    // Property Agent
     if (searchTerm.includes("property")) {
         return "Property Agent";
     }
 
+    // Real Estate Agent
     if (searchTerm.includes("real estate")) {
         return "Real Estate Agent";
     }
 
+    // House for Rent
     if (
         searchTerm.includes("house") &&
         searchTerm.includes("rent")
@@ -417,6 +483,7 @@ if (
         return "House for Rent";
     }
 
+    // Apartment for Rent
     if (
         searchTerm.includes("apartment") &&
         searchTerm.includes("rent")
@@ -424,7 +491,7 @@ if (
         return "Apartment for Rent";
     }
 
-    // Cars for rent
+    // Cars for Rent
     if (
         searchTerm.includes("car") &&
         (searchTerm.includes("rent") || searchTerm.includes("rental"))
@@ -432,64 +499,64 @@ if (
         return "Cars for Rent";
     }
 
-    // Cars for sale
+    // Cars for Sale
     if (
         searchTerm.includes("car") &&
         (searchTerm.includes("sale") || searchTerm.includes("buy"))
     ) {
         return "Cars for Sale";
     }
+
     // Shop for Rent
     if (
-        searchTerm.includes("shop") && 
+        searchTerm.includes("shop") &&
         (searchTerm.includes("rent") || searchTerm.includes("rental"))
     ) {
         return "Shop for Rent";
     }
 
-    // General rental searches
+    // General Rental Searches
     if (
         searchTerm.includes("rent") ||
         searchTerm.includes("rental")
     ) {
         return "Rental Properties";
     }
-    // Houses for sale
+
+    // Houses for Sale
     if (
         searchTerm.includes("house") &&
         (searchTerm.includes("sale") || searchTerm.includes("buy"))
     ) {
         return "Houses for Sale";
     }
-    console.log("Checking apartment:", searchTerm);
 
-    // Apartment for Sale 
+    // Apartments for Sale
     if (
-        searchTerm.includes("apartment") && 
+        searchTerm.includes("apartment") &&
         (searchTerm.includes("sale") || searchTerm.includes("buy"))
     ) {
         return "Apartments for Sale";
     }
 
-    // land for Sale
+    // Land for Sale
     if (
-        searchTerm.includes("land") && 
+        searchTerm.includes("land") &&
         (searchTerm.includes("sale") || searchTerm.includes("buy"))
     ) {
         return "Land for Sale";
     }
-    // Shortlet Apartments for Rent
-if (
-    searchTerm.includes("shortlet") ||
-    searchTerm.includes("short let") ||
-    searchTerm.includes("short stay apartment")
-) {
-    return "Shortlet Apartment for Rent";
-}
-    
-    
 
-    // General sale searches
+    // Shortlet Apartment for Rent
+    if (
+        searchTerm.includes("shortlet") ||
+        searchTerm.includes("short let") ||
+        searchTerm.includes("short stay apartment")
+    ) {
+        return "Shortlet Apartment for Rent";
+    }
+
+    // General Sale Searches
     if (
         searchTerm.includes("sale") ||
         searchTerm.includes("buy")
@@ -499,6 +566,8 @@ if (
 
     return false;
 }
+
+
 async function searchBusinesses(category) {
     
 

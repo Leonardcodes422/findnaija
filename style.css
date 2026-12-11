@@ -251,21 +251,25 @@ a:hover {
     }
 }
 
-/* BUSINESS REGISTRATION FORM */
+/* =========================
+   BUSINESS REGISTRATION FORM
+========================= */
 
 .register-container {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 35px;
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 40px;
     background-color: white;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
 }
 
 .register-container h1 {
-    font-size: 30px;
+    color: #0f172a;
+    font-size: 32px;
     margin-top: 0;
+    margin-bottom: 10px;
 }
 
 .register-intro {
@@ -273,70 +277,116 @@ a:hover {
     margin-bottom: 30px;
 }
 
+.register-intro p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* FORM LABELS */
+
 #business-form label {
     display: block;
-    margin-top: 18px;
-    margin-bottom: 7px;
+    margin-top: 20px;
+    margin-bottom: 8px;
     color: #0f172a;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
 }
+
+/* FORM INPUTS, DROPDOWN AND TEXTAREA */
 
 #business-form input,
-#business-form textarea {
+#business-form textarea,
+#business-form select {
     display: block;
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    border-radius: 8px;
     font-size: 15px;
     font-family: Arial, sans-serif;
-    background-color: white;
+    background-color: #ffffff;
+    color: #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+/* DROPDOWN */
+
+#business-form select {
+    cursor: pointer;
+    appearance: auto;
+}
+
+/* TEXTAREA */
+
 #business-form textarea {
-    min-height: 120px;
+    min-height: 130px;
     resize: vertical;
 }
 
+/* INPUT FOCUS EFFECTS */
+
 #business-form input:focus,
-#business-form textarea:focus {
+#business-form textarea:focus,
+#business-form select:focus {
     outline: none;
     border-color: #15803d;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
 }
+
+/* FILE UPLOAD */
 
 #business-form input[type="file"] {
     background-color: #f8fafc;
     cursor: pointer;
 }
 
+/* SUBMIT BUTTON */
+
 #business-form button {
     width: 100%;
-    margin-top: 25px;
-    padding: 14px;
+    margin-top: 30px;
+    padding: 15px;
     background-color: #15803d;
     color: white;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 #business-form button:hover {
     background-color: #166534;
+    transform: translateY(-2px);
+}
+
+#business-form button:active {
+    transform: translateY(0);
 }
 
 @media (max-width: 600px) {
     .register-container {
-        margin: 20px 12px;
-        padding: 22px;
+        margin: 25px 12px;
+        padding: 23px;
+        border-radius: 12px;
     }
 
     .register-container h1 {
         font-size: 26px;
     }
+
+    #business-form input,
+    #business-form textarea,
+    #business-form select {
+        padding: 12px;
+    }
 }
-/* BUSINESS LISTING LOGOS */
+
+/* =========================
+   BUSINESS LISTING LOGOS
+========================= */
 
 .business-logo {
     width: 90px;
@@ -349,7 +399,9 @@ a:hover {
     border: 1px solid #e2e8f0;
 }
 
-/* BUSINESS OWNER DASHBOARD */
+/* =========================
+   BUSINESS OWNER DASHBOARD
+========================= */
 
 .dashboard-page {
     background-color: #f1f5f9;
@@ -460,7 +512,9 @@ a:hover {
     }
 }
 
-/* ADMIN DASHBOARD */
+/* =========================
+   ADMIN DASHBOARD
+========================= */
 
 .admin-page {
     background-color: #f1f5f9;
@@ -582,7 +636,9 @@ a:hover {
     }
 }
 
-/* FINDNAIJA ACCOUNT PAGE */
+/* =========================
+   FINDNAIJA ACCOUNT PAGE
+========================= */
 
 .account-page {
     background-color: #f1f5f9;
@@ -750,7 +806,9 @@ a:hover {
     }
 }
 
-/* FINDNAIJA HOMEPAGE */
+/* =========================
+   FINDNAIJA HOMEPAGE
+========================= */
 
 .homepage {
     background-color: #f8fafc;
@@ -935,10 +993,11 @@ a:hover {
     #search-form button {
         padding: 14px;
     }
-
 }
 
-/* POPULAR CATEGORIES */
+/* =========================
+   POPULAR CATEGORIES
+========================= */
 
 .popular-categories {
     padding: 65px 5%;
@@ -998,7 +1057,9 @@ a:hover {
     }
 }
 
-/* FEATURED BUSINESSES */
+/* =========================
+   FEATURED BUSINESSES
+========================= */
 
 .featured-businesses {
     padding: 65px 5%;
@@ -1066,7 +1127,9 @@ a:hover {
     }
 }
 
-/* OWNER BUSINESS CARDS */
+/* =========================
+   OWNER BUSINESS CARDS
+========================= */
 
 .owner-business-card {
     background-color: white;
@@ -1096,4 +1159,3 @@ a:hover {
 .owner-business-card button:hover {
     background-color: #166534;
 }
-
