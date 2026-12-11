@@ -46,8 +46,9 @@
                 const result = await response.json();
 
                 if (!response.ok || !result.success) {
-                    throw new Error(result.error || "Verification failed.");
-                }
+    message.textContent = result.error || "Verification failed.";
+    return;
+}
 
                 message.textContent =
                     "Payment successful! Your Premium subscription is now active.";
