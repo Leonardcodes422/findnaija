@@ -1,15 +1,15 @@
+
 const SUPABASE_URL = "https://xoupdnsjnvkwplfhkeuc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_FqtKFqxLgzFJR54qQgwlPA_Qyz4mqVp";
 
 const supabaseClient = window.supabase.createClient(
-
     SUPABASE_URL,
     SUPABASE_KEY
-    
 );
-console.log("Supabase client:", supabaseClient);
-async function testDatabase() {
 
+console.log("Supabase client:", supabaseClient);
+
+async function testDatabase() {
     const { data, error } = await supabaseClient
         .from("businesses")
         .select("id")
@@ -36,7 +36,6 @@ function showWelcome() {
 }
 
 showWelcome();
-
 
 function checkPropertySearch(searchTerm) {
     searchTerm = searchTerm.toLowerCase().trim();
@@ -568,41 +567,28 @@ function checkPropertySearch(searchTerm) {
 }
 
 
-async function searchBusinesses(category) {
-    
+// DISPLAY BUSINESS RESULTS
 
-    const { data, error } = await supabaseClient
-        .from("businesses")
-        .select("*")
-        .eq("category", category)
-        .eq("status", "approved");
-
-    if (error) {
-        console.error("Search error:", error.message);
-        searchResults.innerHTML = "Something went wrong. Please try again.";
-        return;
-    }
-console.log("Category being searched:", category);
-console.log("Businesses returned:", data);
-    if (data.length === 0) {
-        searchResults.textContent = "No approved businesses found yet.";
-        return;
-    }
-
+function displayBusinesses(data) {
     searchResults.innerHTML = "";
 
+    if (!data || data.length === 0) {
+        searchResults.textContent = "No approved businesses found.";
+        return;
+    }
+
     data.forEach(function(business) {
-
         const businessCard = document.createElement("div");
-const businessLogo = document.createElement("img");
+        const businessLogo = document.createElement("img");
 
-if (business.logo_url) {
-    businessLogo.src = business.logo_url;
-    businessLogo.alt = business.business_name + " logo";
-    businessLogo.className = "business-logo";
-} else {
-    businessLogo.style.display = "none";
-}
+        if (business.logo_url) {
+            businessLogo.src = business.logo_url;
+            businessLogo.alt = business.business_name + " logo";
+            businessLogo.className = "business-logo";
+        } else {
+            businessLogo.style.display = "none";
+        }
+
         const businessName = document.createElement("h3");
         businessName.textContent = business.business_name;
 
@@ -611,57 +597,104 @@ if (business.logo_url) {
 
         const businessDescription = document.createElement("p");
         businessDescription.textContent = business.description || "";
+
         const businessPhone = document.createElement("a");
 
-if (business.phone) {
-    businessPhone.href = "tel:" + business.phone;
-    businessPhone.textContent = "Call: " + business.phone;
-} else {
-    businessPhone.textContent = "Phone: Not provided";
-}
+        if (business.phone) {
+            businessPhone.href = "tel:" + business.phone;
+            businessPhone.textContent = "Call: " + business.phone;
+        } else {
+            businessPhone.textContent = "Phone: Not provided";
+        }
 
-const businessWhatsApp = document.createElement("a");
+        const businessWhatsApp = document.createElement("a");
 
-if (business.whatsapp) {
-    const whatsappNumber = business.whatsapp.replace(/\D/g, "");
+        if (business.whatsapp) {
+            const whatsappNumber = business.whatsapp.replace(/\D/g, "");
 
-    const internationalNumber = whatsappNumber.startsWith("0")
-        ? "234" + whatsappNumber.slice(1)
-        : whatsappNumber;
+            const internationalNumber = whatsappNumber.startsWith("0")
+                ? "234" + whatsappNumber.slice(1)
+                : whatsappNumber;
 
-    businessWhatsApp.href = "https://wa.me/" + internationalNumber;
-    businessWhatsApp.target = "_blank";
-    businessWhatsApp.rel = "noopener noreferrer";
-    businessWhatsApp.textContent = "Chat on WhatsApp";
-} else {
-    businessWhatsApp.textContent = "WhatsApp: Not provided";
-}
+            businessWhatsApp.href = "https://wa.me/" + internationalNumber;
+            businessWhatsApp.target = "_blank";
+            businessWhatsApp.rel = "noopener noreferrer";
+            businessWhatsApp.textContent = "Chat on WhatsApp";
+        } else {
+            businessWhatsApp.textContent = "WhatsApp: Not provided";
+        }
+
         businessCard.appendChild(businessLogo);
         businessCard.appendChild(businessName);
         businessCard.appendChild(businessCategory);
         businessCard.appendChild(businessDescription);
         businessCard.appendChild(businessPhone);
-businessCard.appendChild(businessWhatsApp);
+        businessCard.appendChild(businessWhatsApp);
 
         searchResults.appendChild(businessCard);
-
     });
-
 }
 
-searchForm.addEventListener("submit", async function(event) {
 
+// SEARCH BUSINESSES BY CATEGORY
+
+async function searchBusinesses(category) {
+    const { data, error } = await supabaseClient
+        .from("businesses")
+        .select("*")
+        .eq("category", category)
+        .eq("status", "approved");
+
+    if (error) {
+        console.error("Search error:", error.message);
+        searchResults.textContent = "Something went wrong. Please try again.";
+        return;
+    }
+
+    console.log("Category being searched:", category);
+    console.log("Businesses returned:", data);
+
+    displayBusinesses(data);
+}
+
+
+// SEARCH BUSINESSES BY NAME OR DESCRIPTION
+
+async function searchBusinessesByTerm(searchTerm) {
+    const { data, error } = await supabaseClient
+        .from("businesses")
+        .select("*")
+        .eq("status", "approved")
+        .or(
+            `business_name.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%,category.ilike.%${searchTerm}%`
+        );
+
+    if (error) {
+        console.error("Business search error:", error.message);
+        searchResults.textContent = "Something went wrong. Please try again.";
+        return;
+    }
+
+    console.log("Business name or service search:", searchTerm);
+    console.log("Businesses returned:", data);
+
+    displayBusinesses(data);
+}
+
+
+// HOMEPAGE SEARCH FORM
+
+searchForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const searchTerm = searchInput.value.trim().toLowerCase();
 
     if (searchTerm === "") {
-        searchResults.innerHTML = "Please enter a business or service.";
+        searchResults.textContent = "Please enter a business or service.";
         return;
     }
 
     if (searchTerm === "agent") {
-
         searchResults.innerHTML = `
             <p>Which type of agent are you looking for?</p>
             <button type="button">Housing Agent</button>
@@ -672,11 +705,9 @@ searchForm.addEventListener("submit", async function(event) {
         const agentButtons = searchResults.querySelectorAll("button");
 
         agentButtons.forEach(function(button) {
-
-            button.addEventListener("click", function() {
-                searchResults.innerHTML = button.textContent + " category selected!";
+            button.addEventListener("click", async function() {
+                await searchBusinesses(button.textContent);
             });
-
         });
 
         return;
@@ -684,28 +715,27 @@ searchForm.addEventListener("submit", async function(event) {
 
     const category = checkPropertySearch(searchTerm);
 
-console.log("Search term:", searchTerm);
-console.log("Detected category:", category);
+    console.log("Search term:", searchTerm);
+    console.log("Detected category:", category);
 
-if (category) {
-
-    await searchBusinesses(category);
-
-} else {
-
-    searchResults.innerHTML = "No matching category found.";
-
-}
+    if (category) {
+        await searchBusinesses(category);
+    } else {
+        await searchBusinessesByTerm(searchTerm);
+    }
 });
 
 
 // LOAD FEATURED BUSINESSES
 
 async function loadFeaturedBusinesses() {
-
     const featuredContainer = document.getElementById(
         "featured-businesses-container"
     );
+
+    if (!featuredContainer) {
+        return;
+    }
 
     const { data, error } = await supabaseClient
         .from("businesses")
@@ -727,7 +757,6 @@ async function loadFeaturedBusinesses() {
     }
 
     data.forEach(function(business) {
-
         const card = document.createElement("div");
         card.className = "featured-business-card";
 
@@ -758,9 +787,7 @@ async function loadFeaturedBusinesses() {
         card.appendChild(description);
 
         featuredContainer.appendChild(card);
-
     });
-
 }
 
 loadFeaturedBusinesses();

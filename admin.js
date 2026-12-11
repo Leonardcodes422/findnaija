@@ -4,7 +4,6 @@ console.log("ADMIN JS IS RUNNING");
 const SUPABASE_URL = "https://xoupdnsjnvkwplfhkeuc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_FqtKFqxLgzFJR54qQgwlPA_Qyz4mqVp";
 
-
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
@@ -205,6 +204,16 @@ adminLoginForm.addEventListener("submit", async function(event) {
                     <p>State: ${business.state || "Not provided"}</p>
                     <p>Owner Email: ${business.email || "Not provided"}</p>
 
+                    ${
+                        status === "approved"
+                        ? business.is_premium
+                            ? `<p>Featured: Yes</p>
+                               <button onclick="removeFeatured('${business.id}')">Remove Feature</button>`
+                            : `<p>Featured: No</p>
+                               <button onclick="featureBusiness('${business.id}')">Feature Business</button>`
+                        : ""
+                    }
+
                     <button onclick="deleteBusiness('${business.id}')">Delete</button>
 
                     ${status === "rejected"
@@ -252,6 +261,61 @@ adminLoginForm.addEventListener("submit", async function(event) {
         }
 
         alert("Business rejected successfully!");
+        await refreshAllSections();
+    };
+
+    // FEATURE BUSINESS
+    window.featureBusiness = async function(businessId) {
+        const confirmFeature = confirm(
+            "Are you sure you want to feature this business?"
+        );
+
+        if (!confirmFeature) {
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("businesses")
+           .update({
+    is_premium: true,
+    premium_expires_at: null
+})
+            .eq("id", businessId)
+            .eq("status", "approved");
+
+        if (error) {
+            alert("Could not feature business: " + error.message);
+            return;
+        }
+
+        alert("Business featured successfully!");
+        await refreshAllSections();
+    };
+
+    // REMOVE BUSINESS FROM FEATURED
+    window.removeFeatured = async function(businessId) {
+        const confirmRemove = confirm(
+            "Are you sure you want to remove this business from Featured Businesses?"
+        );
+
+        if (!confirmRemove) {
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("businesses")
+            .update({
+    is_premium: false,
+    premium_expires_at: null
+})
+            .eq("id", businessId);
+
+        if (error) {
+            alert("Could not remove feature: " + error.message);
+            return;
+        }
+
+        alert("Business removed from Featured Businesses!");
         await refreshAllSections();
     };
 
