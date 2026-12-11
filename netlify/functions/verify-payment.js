@@ -11,10 +11,7 @@ export default async (request) => {
         const { reference } = await request.json();
 
         if (!reference) {
-            return new Response(
-                JSON.stringify({ error: "Payment reference is required" }),
-                { status: 400 }
-            );
+            throw new Error("Payment reference is missing.");
         }
 
         const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
@@ -37,62 +34,84 @@ export default async (request) => {
 
         const paystackResult = await paystackResponse.json();
 
-        if (
-            !paystackResponse.ok ||
-            !paystackResult.status ||
-            paystackResult.data.status !== "success" ||
-            paystackResult.data.amount !== 250000 ||
-            paystackResult.data.currency !== "NGN" ||
-            paystackResult.data.metadata?.plan !== "premium_monthly"
-        ) {
-            return new Response(
-                JSON.stringify({ error: "Payment could not be verified." }),
-                { status: 400 }
-            );
+        if (!paystackResponse.ok || !paystackResult.status) {
+            throw new Error("Paystack could not verify this transaction.");
         }
 
-        // 2. Get business and user information from payment metadata
-        const metadata = paystackResult.data.metadata || {};
+        const paymentData = paystackResult.data;
+
+        if (paymentData.status !== "success") {
+            throw new Error("Transaction status is not successful.");
+        }
+
+        if (paymentData.amount !== 250000) {
+            throw new Error("Payment amount does not match ₦2,500.");
+        }
+
+        if (paymentData.currency !== "NGN") {
+            throw new Error("Payment currency is not NGN.");
+        }
+
+        if (paymentData.metadata?.plan !== "premium_monthly") {
+            throw new Error("Premium plan metadata is missing or incorrect.");
+        }
+
+        // 2. Get business and user information
+        const metadata = paymentData.metadata || {};
         const businessId = metadata.business_id;
         const userId = metadata.user_id;
 
         if (!businessId || !userId) {
-            throw new Error("Payment metadata is incomplete.");
+            throw new Error("Business ID or user ID is missing from payment metadata.");
         }
 
+        // 3. Supabase server headers
         const supabaseHeaders = {
-    apikey: SUPABASE_SECRET_KEY,
-    "Content-Type": "application/json"
-};
+            apikey: SUPABASE_SECRET_KEY,
+            "Content-Type": "application/json"
+        };
 
-        // 3. Confirm business ownership and get its current expiry
+        // 4. Confirm business ownership
         const businessResponse = await fetch(
             `${SUPABASE_URL}/rest/v1/businesses?id=eq.${encodeURIComponent(businessId)}&owner_id=eq.${encodeURIComponent(userId)}&status=eq.approved&select=id,premium_expires_at`,
             { headers: supabaseHeaders }
         );
 
-        const businesses = await businessResponse.json();
+        const businessText = await businessResponse.text();
 
-        if (!businessResponse.ok || !businesses.length) {
+        if (!businessResponse.ok) {
+            throw new Error(
+                `Business lookup failed (${businessResponse.status}): ${businessText}`
+            );
+        }
+
+        const businesses = JSON.parse(businessText);
+
+        if (!businesses.length) {
             throw new Error("Business ownership could not be confirmed.");
         }
 
-        // 4. Check whether this payment was already recorded
+        // 5. Check for an existing payment record
         const existingResponse = await fetch(
             `${SUPABASE_URL}/rest/v1/premium_subscriptions?payment_reference=eq.${encodeURIComponent(reference)}&select=id,expires_at,business_id,user_id`,
             { headers: supabaseHeaders }
         );
 
-        const existingSubscriptions = await existingResponse.json();
+        const existingText = await existingResponse.text();
 
         if (!existingResponse.ok) {
-            throw new Error("Could not check subscription records.");
+            throw new Error(
+                `Subscription lookup failed (${existingResponse.status}): ${existingText}`
+            );
         }
+
+        const existingSubscriptions = JSON.parse(existingText);
 
         let expiresAt;
 
-        // 5. Reuse the expiry date if this payment was already recorded
+        // 6. Reuse an existing subscription if payment was already recorded
         if (existingSubscriptions.length > 0) {
+
             const existing = existingSubscriptions[0];
 
             if (
@@ -106,7 +125,7 @@ export default async (request) => {
 
         } else {
 
-            // Extend an active subscription when the owner renews
+            // Extend an active subscription or start a new one
             const currentExpiry = businesses[0].premium_expires_at;
             const now = new Date();
 
@@ -140,11 +159,15 @@ export default async (request) => {
             );
 
             if (!subscriptionResponse.ok) {
-                throw new Error("Could not save the Premium subscription.");
+                const errorText = await subscriptionResponse.text();
+
+                throw new Error(
+                    `Subscription saving failed (${subscriptionResponse.status}): ${errorText}`
+                );
             }
         }
 
-        // 6. Activate Premium and save its expiry date
+        // 7. Activate Premium
         const updateResponse = await fetch(
             `${SUPABASE_URL}/rest/v1/businesses?id=eq.${encodeURIComponent(businessId)}&owner_id=eq.${encodeURIComponent(userId)}`,
             {
@@ -161,7 +184,11 @@ export default async (request) => {
         );
 
         if (!updateResponse.ok) {
-            throw new Error("Payment was verified, but Premium activation failed.");
+            const errorText = await updateResponse.text();
+
+            throw new Error(
+                `Premium activation failed (${updateResponse.status}): ${errorText}`
+            );
         }
 
         return new Response(
@@ -176,11 +203,12 @@ export default async (request) => {
         );
 
     } catch (error) {
+
         console.error("Payment verification error:", error);
 
         return new Response(
             JSON.stringify({
-                error: "Payment verification failed. Please contact support."
+                error: error.message
             }),
             {
                 status: 500,
