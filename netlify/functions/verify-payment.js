@@ -202,18 +202,20 @@ export default async (request) => {
             }
         );
 
-    } catch (error) {
+        } catch (error) {
 
         console.error("Payment verification error:", error);
 
         return new Response(
             JSON.stringify({
-                error: error.message
+                success: false,
+                error: "Payment verification could not be completed. Please contact support."
             }),
             {
                 status: 500,
-                headers: { "Content-Type": "application/json" }
+                headers: {
+                    "Content-Type": "application/json"
+                }
             }
         );
     }
-};

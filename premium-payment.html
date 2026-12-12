@@ -7,9 +7,11 @@
     <title>FindNaija | Premium Payment</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="payment-page">
 
     <main class="payment-status">
+
         <div class="payment-icon" id="payment-icon">
             <div class="payment-spinner"></div>
         </div>
@@ -22,70 +24,103 @@
             Please wait while we securely confirm your payment.
         </p>
 
-        <a href="account.html" id="account-link" hidden>
-            Return to Your Account
+        <a href="dashboard.html" id="account-link" hidden>
+            Return to Dashboard
         </a>
+
     </main>
 
     <script>
         async function verifyPayment() {
+
             const message = document.getElementById("payment-message");
             const accountLink = document.getElementById("account-link");
             const heading = document.getElementById("payment-heading");
             const icon = document.getElementById("payment-icon");
 
-            const reference = new URLSearchParams(
-                window.location.search
-            ).get("reference");
+            const params = new URLSearchParams(window.location.search);
+
+            const reference =
+                params.get("reference") ||
+                params.get("trxref");
 
             function showFailure(text) {
+
                 heading.textContent = "Payment Not Confirmed";
+
                 message.textContent = text;
+
                 icon.className = "payment-icon payment-failed";
                 icon.textContent = "!";
+
+                accountLink.textContent = "Return to Dashboard";
+                accountLink.href = "dashboard.html";
+                accountLink.hidden = false;
+
             }
 
             if (!reference) {
-                showFailure("No payment reference was found.");
+
+                showFailure(
+                    "We couldn't find your payment reference. If you completed a payment, please contact support so we can check your transaction."
+                );
+
                 return;
             }
 
             try {
+
                 const response = await fetch(
                     "/.netlify/functions/verify-payment",
                     {
                         method: "POST",
+
                         headers: {
                             "Content-Type": "application/json"
                         },
-                        body: JSON.stringify({ reference })
+
+                        body: JSON.stringify({
+                            reference: reference
+                        })
                     }
                 );
 
                 const result = await response.json();
 
                 if (!response.ok || !result.success) {
-                    showFailure(
-                        "We couldn't confirm your payment. Please contact support before trying to pay again."
+
+                    console.error(
+                        "Payment verification failed:",
+                        result.error
                     );
-                    console.error("Payment verification failed:", result.error);
+
+                    showFailure(
+                        "We couldn't confirm your payment. Please contact FindNaija support before attempting another payment."
+                    );
+
                     return;
                 }
 
                 heading.textContent = "Payment Successful!";
+
                 message.textContent =
-                    "Your FindNaija Premium subscription is now active. Enjoy your Premium benefits!";
+                    "Congratulations! Your FindNaija Premium subscription is now active. Enjoy your Premium benefits.";
+
                 icon.className = "payment-icon payment-success";
                 icon.textContent = "✓";
 
+                accountLink.textContent = "Go to Your Dashboard";
+                accountLink.href = "dashboard.html";
                 accountLink.hidden = false;
 
             } catch (error) {
-                console.error(error);
+
+                console.error("Verification error:", error);
 
                 showFailure(
-                    "We couldn't confirm your payment. Please contact support before trying to pay again."
+                    "We couldn't connect to our payment verification service. If you completed a payment, please contact support before trying again."
                 );
+
             }
         }
 
